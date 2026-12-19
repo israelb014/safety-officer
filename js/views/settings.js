@@ -169,10 +169,10 @@ export async function render(root, _p, query) {
     const { data, error } = await sb.from('notification_log').select('*').order('created_at', { ascending: false }).limit(10);
     if (error) { box.innerHTML = `<p class="error-text">${esc(errText(error))}</p>`; return; }
     box.innerHTML = data?.length ? `<ul class="log">${data.map((l) => `
-      <li class="log-${l.status}">
+      <li class="log-${esc(l.status)}">
         <span class="log-icon">${icon(l.status === 'sent' ? 'check' : l.status === 'error' ? 'alert' : 'info', 18)}</span>
         <div>
-          <b>${l.kind === 'test' ? 'בדיקה' : `${l.item_count} פריטים`}</b>
+          <b>${l.kind === 'test' ? 'בדיקה' : `${esc(l.item_count)} פריטים`}</b>
           <small>${fmtDate(l.created_at)} ${new Date(l.created_at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}${l.status === 'error' ? ` · שגיאה: ${esc(l.error || '')}` : ''}</small>
         </div>
       </li>`).join('')}</ul>` : '<p class="muted">עדיין לא נשלחו התראות</p>';

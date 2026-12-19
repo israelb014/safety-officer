@@ -1,6 +1,6 @@
 // Service worker — caches static app files only.
 // Supabase API / storage responses and ntfy requests are NEVER cached.
-const VERSION = 'v1';
+const VERSION = 'v1.0.1';
 const CACHE = `safety-officer-${VERSION}`;
 const ASSETS = [
   './', './index.html', './import.html', './app.webmanifest', './config.js',
